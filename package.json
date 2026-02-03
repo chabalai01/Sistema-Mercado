@@ -1,0 +1,15 @@
+{
+  "name": "sistema-mercado",
+  "version": "1.0.0",
+  "description": "Sistema de mercado completo com cadastro de produtos e caixa",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sql.js": "^1.10.3",
+    "bcryptjs": "^2.4.3"
+  }
+}

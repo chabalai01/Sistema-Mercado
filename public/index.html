@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Mercado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Login Section -->
+  <section id="login-section" class="login-container">
+    <div class="login-box">
+      <div class="logo">🏪</div>
+      <h1>Sistema de Mercado</h1>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <input type="text" id="username" placeholder="Digite seu usuário" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input type="password" id="password" placeholder="Digite sua senha" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+      </form>
+      <p style="text-align: center; margin-top: 20px; color: #7f8c8d; font-size: 14px;">
+        Use as credenciais do arquivo cadastros_acesso.txt
+      </p>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="user-info">
+        <h3 id="user-name">Usuário</h3>
+        <p id="user-role">Função</p>
+      </div>
+      <ul class="menu" id="sidebar-menu">
+        <!-- Menu será populado via JavaScript -->
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="header">
+        <h1 id="page-title">Dashboard</h1>
+        <button id="logout-btn" class="btn-logout">Sair</button>
+      </div>
+
+      <!-- Page: Produtos (Estoquista) -->
+      <div id="page-produtos" class="page">
+        <div class="card">
+          <div class="card-header">
+            <h2>Gestão de Produtos</h2>
+            <button class="btn btn-success" onclick="openProductModal()">+ Novo Produto</button>
+          </div>
+          <div class="search-box">
+            <input type="text" id="search-product" placeholder="Buscar por código ou nome..." onkeyup="filterProducts()">
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Nome</th>
+                  <th>Preço Venda</th>
+                  <th>Estoque</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body">
+                <!-- Produtos serão carregados via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Estoque -->
+      <div id="page-estoque" class="page" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <h2>Controle de Estoque</h2>
+          </div>
+          <div class="grid grid-3">
+            <div class="stat-card">
+              <div class="icon">📦</div>
+              <h3>Total de Produtos</h3>
+              <div class="value" id="stat-total-products">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">⚠️</div>
+              <h3>Estoque Baixo</h3>
+              <div class="value" id="stat-estoque">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">💰</div>
+              <h3>Valor em Estoque</h3>
+              <div class="value" id="stat-value">R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Produtos com Estoque Baixo</h2>
+          </div>
+          <div id="baixo-estoque-list">
+            <!-- Lista de produtos com estoque baixo -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Caixa (Vendedor) -->
+      <div id="page-caixa" class="page" style="display: none;">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Produtos</h2>
+            </div>
+            <div class="search-box">
+              <input type="text" id="search-caixa" placeholder="Buscar produto..." onkeyup="filterProductsCaixa()">
+            </div>
+            <div class="product-grid" id="products-grid">
+              <!-- Produtos serão carregados via JavaScript -->
+            </div>
+          </div>
+          <div class="card cart-section">
+            <div class="card-header">
+              <h2>Carrinho de Compras</h2>
+            </div>
+            <div class="cart-items" id="cart-items">
+              <p style="text-align: center; color: #7f8c8d; padding: 20px;">Carrinho vazio</p>
+            </div>
+            <div class="cart-total">
+              <div class="total-row">
+                <span>Itens:</span>
+                <span id="cart-items-count">0</span>
+              </div>
+              <div class="total-row final">
+                <span>Total:</span>
+                <span id="cart-total-value">R$ 0,00</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="payment-method">Forma de Pagamento</label>
+              <select id="payment-method">
+                <option value="dinheiro">Dinheiro</option>
+                <option value="cartão">Cartão de Crédito/Débito</option>
+                <option value="pix">PIX</option>
+              </select>
+            </div>
+            <button id="finalize-sale-btn" class="btn btn-success">Finalizar Venda</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Vendas -->
+      <div id="page-vendas" class="page" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <h2>Histórico de Vendas</h2>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data/Hora</th>
+                  <th>Vendedor</th>
+                  <th>Valor Total</th>
+                  <th>Forma Pagamento</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="vendas-table-body">
+                <!-- Vendas serão carregadas via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Relatórios (Admin) -->
+      <div id="page-relatorios" class="page" style="display: none;">
+        <div class="grid grid-4">
+          <div class="stat-card">
+            <div class="icon">💵</div>
+            <h3>Vendas Hoje</h3>
+            <div class="value" id="stat-vendas">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon">💰</div>
+            <h3>Faturamento Hoje</h3>
+            <div class="value" id="stat-total">R$ 0,00</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon">📦</div>
+            <h3>Produtos Cadastrados</h3>
+            <div class="value" id="stat-total-products-rel">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon">⚠️</div>
+            <h3>Estoque Baixo</h3>
+            <div class="value" id="stat-estoque-rel">0</div>
+          </div>
+        </div>
+        <div class="grid grid-2" style="margin-top: 20px;">
+          <div class="card">
+            <div class="card-header">
+              <h2>Produtos com Estoque Baixo</h2>
+            </div>
+            <div id="baixo-estoque-list-rel">
+              <!-- Lista de produtos com estoque baixo -->
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Vendas Recentes</h2>
+            </div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Valor</th>
+                    <th>Vendedor</th>
+                  </tr>
+                </thead>
+                <tbody id="vendas-recentes-body">
+                  <!-- Vendas recentes -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Usuários (Admin) -->
+      <div id="page-usuarios" class="page" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <h2>Gerenciamento de Usuários</h2>
+            <button class="btn btn-success" onclick="openUserModal()">+ Novo Usuário</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Usuário</th>
+                  <th>Nome</th>
+                  <th>Função</th>
+                  <th>Data Criação</th>
+                </tr>
+              </thead>
+              <tbody id="usuarios-table-body">
+                <!-- Usuários serão carregados via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Produto -->
+  <div id="product-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="product-modal-title">Novo Produto</h2>
+        <button class="modal-close" onclick="closeModal('product-modal')">&times;</button>
+      </div>
+      <form id="produto-form">
+        <input type="hidden" id="produto-id">
+        <div class="form-group">
+          <label for="produto-codigo">Código de Barras</label>
+          <input type="text" id="produto-codigo" required>
+        </div>
+        <div class="form-group">
+          <label for="produto-nome">Nome do Produto</label>
+          <input type="text" id="produto-nome" required>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="produto-preco-compra">Preço de Compra</label>
+            <input type="number" id="produto-preco-compra" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="produto-preco-venda">Preço de Venda</label>
+            <input type="number" id="produto-preco-venda" step="0.01" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="produto-estoque">Quantidade em Estoque</label>
+          <input type="number" id="produto-estoque" value="0" required>
+        </div>
+        <div class="form-group">
+          <label for="produto-fornecedor">Fornecedor</label>
+          <input type="text" id="produto-fornecedor">
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function filterProducts() {
+      const search = document.getElementById('search-product').value.toLowerCase();
+      const rows = document.querySelectorAll('#products-table-body tr');
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(search) ? '' : 'none';
+      });
+    }
+
+    function filterProductsCaixa() {
+      const search = document.getElementById('search-caixa').value.toLowerCase();
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(search) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

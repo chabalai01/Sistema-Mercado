@@ -1,0 +1,37 @@
+
+=== SISTEMA DE MERCADO - CADASTROS DE ACESSO ===
+Gerado em: 03/02/2026, 15:29:27
+
+USUÁRIOS CADASTRADOS:
+=====================
+
+1. ADMINISTRADOR
+   Usuário: admin
+   Senha: admin123
+   Função: Administrador (acesso total)
+
+2. ESTOQUISTA
+   Usuário: estoquista
+   Senha: estoque123
+   Função: Cadastro e gestão de produtos
+
+3. VENDEDOR
+   Usuário: vendedor
+   Senha: venda123
+   Função: Caixa e vendas
+
+===========================
+ACESSO AO SISTEMA:
+===========================
+1. Abra o navegador
+2. Acesse: http://localhost:3000
+3. Faça login com as credenciais acima
+
+===========================
+FUNCIONALIDADES POR TIPO:
+===========================
+- ADMIN: Todas as funcionalidades
+- ESTOQUISTA: Cadastro de produtos, edição, consulta
+- VENDEDOR: Caixa, registro de vendas, histórico
+
+===========================
